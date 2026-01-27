@@ -2,25 +2,23 @@
 
 import { motion } from 'framer-motion'
 import * as LucideIcons from 'lucide-react'
+import Image from 'next/image'
 import { PageHero } from '@/components/layout'
 import { Section, SectionHeading, Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/common'
 import { aboutContent, contactInfo } from '@/data/about'
-import { testimonials } from '@/data/testimonials'
 import { staggerContainer, staggerItem } from '@/lib/animations'
 
 // Experience timeline item component
 export function ExperienceTimelineItem({
   exp,
   index,
-  testimonial,
 }: {
   exp: typeof aboutContent.experience[0]
   index: number
-  testimonial?: typeof testimonials[0]
 }) {
   return (
     <div className="relative">
-      {/* Main Grid Layout - Experience LEFT, Icon CENTER, Testimonial RIGHT */}
+      {/* Main Grid Layout - Experience LEFT, Icon CENTER, companyInfo RIGHT */}
       <motion.div
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
@@ -32,9 +30,9 @@ export function ExperienceTimelineItem({
   md:grid-cols-[35%_10%_55%] '
         // style={{ display: "grid", gridTemplateColumns: "35% 10% 55%", gap: "0px", rowGap: "16px" }}
       >
-        {/* RIGHT Side - Testimonial (smaller, with border) */}
+        {/* RIGHT Side - companyInfo (smaller, with border) */}
         <div className="hidden lg:flex lg:pb-12">
-          {testimonial ? (
+          {exp.companyInfo ? (
             <motion.div
               initial={{ opacity: 0, x: 30 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -43,16 +41,10 @@ export function ExperienceTimelineItem({
               className="w-full"
             >
               <div className="rounded-lg border border-border/30 bg-card/50 p-5 hover:border-primary/30 transition-all duration-300">
-                {/* Star Rating */}
-                <div className="flex gap-1 mb-3">
-                  {[...Array(testimonial.rating)].map((_, i) => (
-                    <LucideIcons.Star key={i} className="h-3.5 w-3.5 fill-yellow-500 text-yellow-500" />
-                  ))}
-                </div>
 
                 {/* Quote */}
                 <p className="text-sm text-muted-foreground leading-relaxed mb-4">
-                  {testimonial.content}
+                  {exp.companyInfo.content}
                 </p>
 
                 {/* Company Logo/Name */}
@@ -61,8 +53,8 @@ export function ExperienceTimelineItem({
                     <LucideIcons.Building2 className="h-4 w-4 text-primary" />
                   </div>
                   <div>
-                    <p className="font-semibold text-sm text-primary">{testimonial.company}</p>
-                    <p className="text-xs text-muted-foreground">{testimonial.author}</p>
+                    <p className="font-semibold text-sm text-primary">{exp.companyInfo.company}</p>
+                    <p className="text-xs text-muted-foreground">{exp.companyInfo.location}</p>
                   </div>
                 </div>
               </div>
@@ -109,7 +101,7 @@ export function ExperienceTimelineItem({
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.4, delay: index * 0.1 + 0.1 }}
-            className="w-full max-w-md"
+            className="w-full max-w-xl"
           >
             {/* Mobile: Show timeline icon */}
             <div className="flex lg:hidden items-center gap-3 mb-4">
@@ -161,8 +153,8 @@ export function ExperienceTimelineItem({
         </div>
       </motion.div>
 
-      {/* Mobile: Show testimonial below experience */}
-      {testimonial && (
+      {/* Mobile: Show companyInfo below experience */}
+      {exp.companyInfo && (
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -171,13 +163,8 @@ export function ExperienceTimelineItem({
           className="lg:hidden mt-6 ml-12"
         >
           <div className="rounded-lg border border-border/30 bg-card/50 p-4">
-            <div className="flex gap-1 mb-2">
-              {[...Array(testimonial.rating)].map((_, i) => (
-                <LucideIcons.Star key={i} className="h-3 w-3 fill-yellow-500 text-yellow-500" />
-              ))}
-            </div>
-            <p className="text-xs text-muted-foreground line-clamp-3 mb-2">{testimonial.content}</p>
-            <p className="text-xs font-semibold text-primary">{testimonial.company}</p>
+            <p className="text-xs text-muted-foreground line-clamp-3 mb-2">{exp.companyInfo.content}</p>
+            <p className="text-xs font-semibold text-primary">{exp.companyInfo.company}</p>
           </div>
         </motion.div>
       )}
@@ -196,24 +183,8 @@ export default function AboutPage() {
 
       {/* Intro Section */}
       <Section className="bg-muted/30">
-        <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
-          {/* Image placeholder */}
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="relative aspect-square overflow-hidden rounded-2xl bg-gradient-to-br from-primary/20 via-accent/10 to-primary/5"
-          >
-            <div className="absolute inset-0 flex items-center justify-center">
-              <div className="text-center">
-                <div className="mx-auto mb-4 h-32 w-32 rounded-full bg-primary/20 flex items-center justify-center">
-                  <LucideIcons.User className="h-16 w-16 text-primary" />
-                </div>
-                <p className="text-sm text-muted-foreground">Your Photo Here</p>
-              </div>
-            </div>
-          </motion.div>
+        <div className="grid gap-12 lg:grid-cols-2 lg:items-center ">
+         
 
           {/* Content */}
           <motion.div
@@ -239,6 +210,180 @@ export default function AboutPage() {
                   <p className="text-sm text-muted-foreground">{stat.label}</p>
                 </motion.div>
               ))}
+            </div>
+          </motion.div>
+
+           {/* Elite Professional Profile Showcase */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8, rotateY: -25 }}
+            whileInView={{ opacity: 1, scale: 1, rotateY: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+            whileHover={{
+              scale: 1.02,
+              rotateY: 3,
+              rotateX: 1,
+              transition: { duration: 0.4 }
+            }}
+            className="flex justify-center items-center relative"
+            style={{
+              perspective: '1200px',
+              transformStyle: 'preserve-3d'
+            }}
+          >
+            {/* Main container */}
+            <div className="relative">
+              {/* Multi-layered ambient glow system */}
+              <motion.div
+                className="absolute inset-0 -m-6 rounded-[3rem] bg-gradient-to-br from-primary/50 via-primary/30 to-accent/40 blur-3xl"
+                animate={{
+                  opacity: [0.3, 0.6, 0.3],
+                  scale: [0.95, 1.05, 0.95],
+                }}
+                transition={{
+                  duration: 6,
+                  repeat: Infinity,
+                  ease: 'easeInOut',
+                }}
+              />
+              <motion.div
+                className="absolute inset-0 -m-8 rounded-[3.5rem] bg-gradient-to-tl from-accent/40 via-transparent to-primary/30 blur-2xl"
+                animate={{
+                  opacity: [0.2, 0.5, 0.2],
+                  scale: [1.05, 0.95, 1.05],
+                }}
+                transition={{
+                  duration: 8,
+                  repeat: Infinity,
+                  ease: 'easeInOut',
+                  delay: 1,
+                }}
+              />
+
+              {/* Elite frame structure */}
+              <div className="relative w-[280px] h-[360px] sm:w-[320px] sm:h-[400px] lg:w-[400px] lg:h-[480px] mx-auto">
+                {/* Outer premium frame with animated border */}
+                <motion.div
+                  className="absolute inset-0 rounded-[2.5rem] p-[3px] bg-gradient-to-br from-primary via-accent to-primary/60"
+                  animate={{
+                    background: [
+                      'linear-gradient(to bottom right, hsl(var(--primary)), hsl(var(--accent)), hsl(var(--primary)/0.6))',
+                      'linear-gradient(to bottom right, hsl(var(--accent)), hsl(var(--primary)), hsl(var(--accent)/0.6))',
+                      'linear-gradient(to bottom right, hsl(var(--primary)), hsl(var(--accent)), hsl(var(--primary)/0.6))',
+                    ],
+                  }}
+                  transition={{
+                    duration: 4,
+                    repeat: Infinity,
+                    ease: 'easeInOut',
+                  }}
+                >
+                  <div className="w-full h-full rounded-[2.4rem] bg-background/95 backdrop-blur-xl border border-white/10" />
+                </motion.div>
+
+                {/* Inner sophisticated frame */}
+                <div className="absolute inset-3 rounded-[2rem] overflow-hidden bg-gradient-to-br from-muted/80 to-muted/40">
+                  {/* Premium Profile Image */}
+                  <motion.div
+                    className="relative w-full h-full"
+                    whileHover={{ scale: 1.05 }}
+                    transition={{ duration: 0.3 }}
+                  >
+                    <Image
+                      src="/resume/images/profile-picture-professional-2.png"
+                      alt="Professional Profile"
+                      fill
+                      className="object-cover object-[50%_calc(100%+90px)] transition-all scale-150 duration-700 hover:brightness-110 hover:contrast-105"
+                      priority
+                      sizes="(max-width: 768px) 280px, (max-width: 1024px) 320px, 400px"
+                      quality={100}
+                    />
+
+                    {/* Professional gradient overlay */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-white/10" />
+
+                    {/* Subtle vignette effect */}
+                    <div className="absolute inset-0 bg-radial-gradient from-transparent via-transparent to-black/20" />
+                  </motion.div>
+
+                  {/* Professional status indicators */}
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: 0.5, duration: 0.4 }}
+                    className="absolute top-4 right-4 w-3 h-3 bg-green-500 rounded-full shadow-lg shadow-green-500/50 animate-pulse"
+                  />
+                </div>
+
+                {/* Elite decorative elements */}
+                <motion.div
+                  className="absolute -top-2 -right-2 w-12 h-12 bg-gradient-to-br from-primary to-accent rounded-full shadow-xl shadow-primary/40 z-20"
+                  animate={{
+                    rotate: [0, 360],
+                  }}
+                  transition={{
+                    duration: 20,
+                    repeat: Infinity,
+                    ease: 'linear',
+                  }}
+                >
+                  <div className="w-full h-full rounded-full bg-gradient-to-br from-white/20 to-transparent backdrop-blur-sm border border-white/30" />
+                </motion.div>
+
+                <motion.div
+                  className="absolute -bottom-3 -left-3 w-16 h-16 border-2 border-primary/40 rounded-full bg-primary/5 backdrop-blur-md z-20"
+                  animate={{
+                    scale: [1, 1.1, 1],
+                    opacity: [0.7, 1, 0.7],
+                  }}
+                  transition={{
+                    duration: 3,
+                    repeat: Infinity,
+                    ease: 'easeInOut',
+                  }}
+                />
+
+                {/* Floating geometric shapes */}
+                <motion.div
+                  className="absolute top-1/4 -left-8 w-6 h-6 bg-gradient-to-br from-accent to-primary/60 rotate-45 z-20"
+                  animate={{
+                    y: [-10, 10, -10],
+                    rotate: [45, 90, 45],
+                  }}
+                  transition={{
+                    duration: 4,
+                    repeat: Infinity,
+                    ease: 'easeInOut',
+                  }}
+                />
+
+                <motion.div
+                  className="absolute bottom-1/3 -right-6 w-4 h-4 bg-primary/60 rounded-full z-20"
+                  animate={{
+                    y: [10, -10, 10],
+                    x: [-5, 5, -5],
+                  }}
+                  transition={{
+                    duration: 5,
+                    repeat: Infinity,
+                    ease: 'easeInOut',
+                    delay: 1,
+                  }}
+                />
+
+
+                {/* Elite corner accents */}
+                <div className="absolute top-2 left-2 w-2 h-2 bg-gradient-to-br from-primary/80 to-accent/80 rounded-full blur-sm" />
+                <div className="absolute top-2 right-2 w-1.5 h-1.5 bg-gradient-to-bl from-accent/80 to-primary/80 rounded-full blur-sm" />
+                <div className="absolute bottom-2 left-2 w-1.5 h-1.5 bg-gradient-to-tr from-primary/80 to-accent/80 rounded-full blur-sm" />
+                <div className="absolute bottom-2 right-2 w-2 h-2 bg-gradient-to-tl from-accent/80 to-primary/80 rounded-full blur-sm" />
+
+                {/* Premium reflection effect */}
+                <div className="absolute inset-3 rounded-[2rem] overflow-hidden">
+                  <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-white/5 to-transparent" />
+                </div>
+              </div>
             </div>
           </motion.div>
         </div>
@@ -280,7 +425,7 @@ export default function AboutPage() {
       </Section>
 
       {/* Experience Section */}
-      <Section className="bg-muted/30 overflow-hidden">
+      <Section className="bg-muted/30 overflow-hidden" id="about-experience" animated={false}>
         <SectionHeading
           title="Work Experience"
           subtitle="My professional journey"
@@ -302,7 +447,6 @@ export default function AboutPage() {
                 key={index}
                 exp={exp}
                 index={index}
-                testimonial={testimonials[index]}
               />
             ))}
           </div>

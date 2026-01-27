@@ -3,9 +3,11 @@ import { Suspense } from 'react'
 import { Geist, Geist_Mono } from 'next/font/google'
 import './globals.css'
 import { ThemeProvider } from '@/components/providers'
-import { Header, Footer } from '@/components/layout'
 import { NavigationProgress, ScrollProgress, ScrollToTop } from '@/components/common'
 import { siteConfig } from '@/data/about'
+import { ProfessionalLoader } from '@/components/layout/professional-loader'
+import { RouteLoader } from '@/components/common/route-loader'
+import AppShell from '@/components/layout/AppShell'
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -26,6 +28,11 @@ export const metadata: Metadata = {
   keywords: siteConfig.keywords,
   authors: [{ name: siteConfig.author }],
   creator: siteConfig.author,
+  icons: {
+    icon: '/images/main-logo.png',
+    shortcut: '/images/main-logo.png',
+    apple: '/images/main-logo.png',
+  },
   openGraph: {
     type: 'website',
     locale: 'en_US',
@@ -80,6 +87,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
+        suppressHydrationWarning
         className={`${geistSans.variable} ${geistMono.variable} min-h-screen bg-background font-sans antialiased`}
       >
         <ThemeProvider
@@ -91,12 +99,13 @@ export default function RootLayout({
           <Suspense fallback={null}>
             <NavigationProgress />
           </Suspense>
+          <Suspense fallback={null}>
+            <RouteLoader />
+          </Suspense>
           <ScrollProgress />
-          <div className="relative flex min-h-screen flex-col">
-            <Header />
-            <main className="flex-1">{children}</main>
-            <Footer />
-          </div>
+        <AppShell>
+          {children}
+        </AppShell>
           <ScrollToTop />
         </ThemeProvider>
       </body>

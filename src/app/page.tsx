@@ -12,14 +12,22 @@ import { staggerContainer, staggerItem, heroTextReveal, heroCharacter } from '@/
 import { floatingOrb, heroWordReveal, heroWord, heroSubtitle, heroCTA, springs } from '@/lib/animations-pro'
 import { aboutContent } from '@/data/about'
 import { getFeaturedProjects } from '@/data/projects'
-import { skills } from '@/data/skills'
+import { getFeaturedSkills, skills } from '@/data/skills'
 import { testimonials } from '@/data/testimonials'
 import { SKILL_CATEGORY_COLORS } from '@/lib/constants'
 import type { SkillCategory } from '@/types/skill'
 import { ExperienceTimelineItem } from '@/app/about/page'
 
 // Rotating titles for hero section
-const HERO_TITLES = ['Software Engineer','Developer', 'Coder', 'Programmer', 'Tech Enthusiast', 'Full Stack Developer']
+const HERO_TITLES = [
+  'MERN Stack Dev',   // 20
+  'Full Stack Engineer',    // 19
+  'JavaScript Expert',    // 19
+  'Node React Engineer',    // 19
+  'Scalable Web Expert',   // 20
+  'Next.js Expert'   // 20
+];
+
 
 // Pro-level animated rotating text with smooth animation
 function RotatingText({ texts, interval = 2500 }: { texts: string[]; interval?: number }) {
@@ -39,12 +47,12 @@ function RotatingText({ texts, interval = 2500 }: { texts: string[]; interval?: 
       {/* Glow effect behind text */}
       <motion.span
         className="absolute -inset-x-4 -inset-y-2 blur-2xl bg-primary/40 -z-10 rounded-lg"
-        animate={{ 
+        animate={{
           opacity: [0.3, 0.5, 0.3],
         }}
         transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
       />
-      
+
       {/* Text container with smooth vertical slide */}
       <span className="relative inline-block overflow-hidden h-[1.2em] align-bottom">
         <AnimatePresence mode="popLayout" initial={false}>
@@ -53,7 +61,7 @@ function RotatingText({ texts, interval = 2500 }: { texts: string[]; interval?: 
             initial={{ y: '100%' }}
             animate={{ y: '0%' }}
             exit={{ y: '-100%' }}
-            transition={{ 
+            transition={{
               duration: 0.5,
               ease: [0.32, 0.72, 0, 1],
             }}
@@ -63,7 +71,7 @@ function RotatingText({ texts, interval = 2500 }: { texts: string[]; interval?: 
           </motion.span>
         </AnimatePresence>
       </span>
-      
+
       {/* Progressive underline */}
       <motion.span
         key={currentIndex}
@@ -106,7 +114,7 @@ function AnimatedWords({ text, className }: { text: string; className?: string }
 // Profile Image with fallback
 function ProfileImage() {
   const [imageError, setImageError] = useState(false)
-  
+
   if (imageError) {
     return (
       <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-primary/20 to-primary/5">
@@ -114,44 +122,63 @@ function ProfileImage() {
       </div>
     )
   }
-  
+
   return (
+    // <Image
+    //   src="/images/profile2.jpeg"
+    //   alt="Afzal - Full Stack Developer"
+    //   fill
+    //   className="object-cover object-top"
+    //   priority
+    //   sizes="(max-width: 640px) 260px, (max-width: 1024px) 300px, 380px"
+    //   onError={() => setImageError(true)}
+    //   quality={90}
+    // />
     <Image
-      src="/images/profile2.jpeg"
-      alt="Afzal - Full Stack Developer"
+      src="/resume/images/profile-picture-professional-2.png"
+      alt="Professional Profile"
       fill
-      className="object-cover object-top rounded-[2rem]"
+      className="object-cover object-[50%_calc(100%+90px)] transition-all scale-150 duration-700"
       priority
-      sizes="(max-width: 1024px) 0vw, 380px"
+      sizes="(max-width: 640px) 260px, (max-width: 1024px) 300px, 380px"
       onError={() => setImageError(true)}
-      style={{ aspectRatio: '380/500',width: '100%', height: '100%' }}
+      quality={90}
     />
   )
 }
 
 export default function HomePage() {
   const heroRef = useRef<HTMLElement>(null)
-  
-  // Parallax effect
+  const [isMobile, setIsMobile] = useState(false)
+
+  // Check if mobile on mount
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 1024)
+    checkMobile()
+    window.addEventListener('resize', checkMobile)
+    return () => window.removeEventListener('resize', checkMobile)
+  }, [])
+
+  // Parallax effect - only apply opacity fade on desktop
   const { scrollYProgress } = useScroll({
     target: heroRef,
     offset: ['start start', 'end start'],
   })
-  const heroY = useTransform(scrollYProgress, [0, 1], [0, 150])
-  const heroOpacity = useTransform(scrollYProgress, [0, 0.5], [1, 0])
-  
+  const heroY = useTransform(scrollYProgress, [0, 1], [0, isMobile ? 0 : 150])
+  const heroOpacity = useTransform(scrollYProgress, [0, 0.5], [1, isMobile ? 1 : 0])
+
   return (
     <>
       {/* Hero Section */}
-      <section ref={heroRef} className="relative min-h-screen overflow-hidden">
+      <section ref={heroRef} className="relative min-h-screen lg:min-h-screen overflow-hidden">
         {/* Pro-Level Background with Ambient Glow */}
         <div className="absolute inset-0 -z-10">
           {/* Base dark gradient */}
           <div className="absolute inset-0 bg-gradient-to-br from-background via-background to-background" />
-          
+
           {/* Main hero glow - positioned to left where content is */}
-          <div className="absolute top-1/4 left-1/4 w-[600px] h-[600px] bg-primary/[0.08] rounded-full blur-[150px]" />
-          
+          <div className="absolute top-1/4 left-1/4 w-[400px] lg:w-[600px] h-[400px] lg:h-[600px] bg-primary/[0.08] rounded-full blur-[100px] lg:blur-[150px]" />
+
           {/* Secondary ambient glow - top right */}
           <motion.div
             className="absolute -top-20 right-0 w-[500px] h-[500px] rounded-full"
@@ -168,7 +195,7 @@ export default function HomePage() {
               ease: 'easeInOut',
             }}
           />
-          
+
           {/* Accent glow - bottom left */}
           <motion.div
             className="absolute bottom-20 -left-20 w-[400px] h-[400px] rounded-full"
@@ -186,26 +213,26 @@ export default function HomePage() {
               delay: 2,
             }}
           />
-          
+
           {/* Gradient overlay for depth */}
           <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
-          
+
           {/* Pro-level constellation network animation */}
-          <ConstellationBackground 
+          <ConstellationBackground
             nodeCount={60}
             connectionDistance={140}
             interactive={true}
             className="opacity-70"
           />
-          
+
           {/* Subtle grid pattern */}
           <div className="absolute inset-0 hero-grid-pattern opacity-20" />
         </div>
 
         {/* Hero Content */}
-        <motion.div 
+        <motion.div
           style={{ y: heroY, opacity: heroOpacity }}
-          className="container-custom flex min-h-screen items-center pt-20 pb-16"
+          className="container-custom flex min-h-screen items-center pt-24 pb-16 lg:pt-20"
         >
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center w-full">
             {/* Left Content */}
@@ -213,7 +240,7 @@ export default function HomePage() {
               variants={staggerContainer}
               initial="hidden"
               animate="visible"
-              className="text-left"
+              className="text-center lg:text-left order-last lg:order-first"
             >
               {/* Welcome Tag */}
               {/* <motion.p
@@ -233,7 +260,7 @@ export default function HomePage() {
                   transition={{ duration: 0.6, delay: 0.1 }}
                   className="block text-4xl md:text-4xl lg:text-5xl xl:text-6xl font-bold tracking-tight text-foreground"
                 >
-                 I'm Afzal Habib, 
+                  I'm Afzal Habib,
                 </motion.span>
                 <motion.span
                   initial={{ opacity: 0, y: 30 }}
@@ -252,7 +279,7 @@ export default function HomePage() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.3 }}
-                className="mb-8 max-w-lg text-base md:text-lg text-muted-foreground leading-relaxed"
+                className="mb-8 max-w-lg mx-auto lg:mx-0 text-base md:text-lg text-muted-foreground leading-relaxed"
               >
                 {aboutContent.summary}
               </motion.p>
@@ -262,22 +289,22 @@ export default function HomePage() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.4 }}
-                className="flex flex-wrap items-center gap-4"
+                className="flex flex-wrap items-center justify-center lg:justify-start gap-4"
               >
                 {/* Primary CTA with Glow */}
-                <Link href="/cv/resume.pdf" download>
-                  <Button 
-                    size="lg" 
+                <Link href="/cv/Resume_Afzal_Habib.pdf" download>
+                  <Button
+                    size="lg"
                     className="relative overflow-hidden bg-primary hover:bg-primary/90 text-primary-foreground font-semibold px-8 shadow-[0_0_30px_-5px_hsl(var(--primary)/0.5)] hover:shadow-[0_0_40px_-5px_hsl(var(--primary)/0.7)] transition-all duration-300"
                   >
                     Download cv
                   </Button>
                 </Link>
-                
+
                 {/* Secondary CTA */}
                 <Link href="/projects">
-                  <Button 
-                    size="lg" 
+                  <Button
+                    size="lg"
                     variant="outline"
                     className="group border-border hover:border-foreground/30 hover:bg-muted/50 font-semibold px-8 transition-all duration-300"
                   >
@@ -292,46 +319,24 @@ export default function HomePage() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.5 }}
-                className="mt-10"
+                className="mt-8 lg:mt-10 flex justify-center lg:justify-start"
               >
                 <SocialLinks iconSize="md" variant="muted" />
-              </motion.div>
-
-              {/* Mobile Stats - shown only on mobile/tablet */}
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.6 }}
-                className="mt-10 grid grid-cols-2 gap-3 lg:hidden"
-              >
-                {aboutContent.highlights.slice(0, 4).map((stat, index) => (
-                  <div
-                    key={index}
-                    className="rounded-xl border border-border/50 bg-card/30 backdrop-blur-sm p-4 text-center"
-                  >
-                    <p className="text-2xl font-bold text-primary">
-                      {stat.value}
-                    </p>
-                    <p className="text-xs text-muted-foreground mt-0.5">
-                      {stat.label}
-                    </p>
-                  </div>
-                ))}
               </motion.div>
             </motion.div>
 
             {/* Right Side - Profile Image with Stylized Frame */}
             <motion.div
-              initial={{ opacity: 0, x: 50, scale: 0.9 }}
-              animate={{ opacity: 1, x: 0, scale: 1 }}
-              transition={{ duration: 0.8, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
-              className="hidden lg:flex justify-center items-center relative"
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.8, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+              className="flex justify-center items-center relative order-first lg:order-last"
             >
               {/* Main container for profile image */}
               <div className="relative">
                 {/* Animated glow behind the frame */}
                 <motion.div
-                  className="absolute inset-0 -m-4 rounded-[3rem] bg-gradient-to-br from-primary/40 via-primary/20 to-transparent blur-3xl"
+                  className="absolute inset-0 -m-3 sm:-m-4 rounded-[2rem] sm:rounded-[3rem] bg-gradient-to-br from-primary/40 via-primary/20 to-transparent blur-2xl sm:blur-3xl"
                   animate={{
                     opacity: [0.4, 0.6, 0.4],
                     scale: [0.95, 1.05, 0.95],
@@ -342,26 +347,26 @@ export default function HomePage() {
                     ease: 'easeInOut',
                   }}
                 />
-                
+
                 {/* Stylized frame - outer ring */}
-                <div className="relative w-[380px] h-[460px]">
+                <div className="relative w-[330px] h-[360px] sm:w-[300px] sm:h-[380px] lg:w-[380px] lg:h-[460px] mx-auto">
                   {/* Gradient border frame */}
-                  <div className="absolute inset-0 rounded-[2.5rem] bg-gradient-to-br from-primary via-primary/50 to-primary/20 p-[3px]">
-                    <div className="w-full h-full rounded-[2.4rem] bg-background" />
+                  <div className="absolute inset-0 rounded-[1.5rem] sm:rounded-[2rem] lg:rounded-[2.5rem] bg-gradient-to-br from-primary via-primary/50 to-primary/20 p-[2px] sm:p-[3px]">
+                    <div className="w-full h-full rounded-[1.4rem] sm:rounded-[1.9rem] lg:rounded-[2.4rem] bg-background" />
                   </div>
-                  
+
                   {/* Inner frame with image */}
-                  <div className="absolute inset-3 rounded-[2rem] overflow-hidden bg-gradient-to-br from-muted to-muted/50">
+                  <div className="absolute inset-2 sm:inset-3 rounded-[1.2rem] sm:rounded-[1.5rem] lg:rounded-[2rem] overflow-hidden bg-gradient-to-br from-muted to-muted/50">
                     {/* Profile Image */}
                     <ProfileImage />
-                    
+
                     {/* Subtle gradient overlay on image */}
                     <div className="absolute inset-0 bg-gradient-to-t from-background/40 via-transparent to-transparent" />
                   </div>
-                  
+
                   {/* Decorative glow accent on frame */}
                   <motion.div
-                    className="absolute -top-2 -right-2 w-20 h-20 bg-primary/60 rounded-full blur-2xl"
+                    className="absolute -top-1 -right-1 sm:-top-2 sm:-right-2 w-10 h-10 sm:w-16 sm:h-16 lg:w-20 lg:h-20 bg-primary/60 rounded-full blur-xl sm:blur-2xl"
                     animate={{
                       opacity: [0.4, 0.7, 0.4],
                     }}
@@ -371,10 +376,10 @@ export default function HomePage() {
                       ease: 'easeInOut',
                     }}
                   />
-                  
+
                   {/* Bottom glow accent */}
                   <motion.div
-                    className="absolute -bottom-4 -left-4 w-32 h-32 bg-primary/30 rounded-full blur-3xl"
+                    className="absolute -bottom-2 -left-2 sm:-bottom-3 sm:-left-3 lg:-bottom-4 lg:-left-4 w-16 h-16 sm:w-24 sm:h-24 lg:w-32 lg:h-32 bg-primary/30 rounded-full blur-2xl sm:blur-3xl"
                     animate={{
                       opacity: [0.3, 0.5, 0.3],
                     }}
@@ -386,10 +391,10 @@ export default function HomePage() {
                     }}
                   />
                 </div>
-                
-                {/* Floating decorative elements */}
+
+                {/* Floating decorative elements - visible on all screens */}
                 <motion.div
-                  className="absolute -top-8 -right-8 w-16 h-16"
+                  className="absolute -top-2 right-0 sm:-top-4 sm:-right-2 lg:-top-8 lg:-right-8 w-8 h-8 sm:w-12 sm:h-12 lg:w-16 lg:h-16 z-20"
                   animate={{
                     y: [-5, 5, -5],
                     rotate: [0, 10, 0],
@@ -400,12 +405,12 @@ export default function HomePage() {
                     ease: 'easeInOut',
                   }}
                 >
-                  <div className="w-full h-full bg-gradient-to-br from-primary to-primary/50 rotate-45 transform rounded-lg shadow-lg shadow-primary/30" />
+                  <div className="w-full h-full bg-gradient-to-br from-primary to-primary/50 rotate-45 transform rounded-md sm:rounded-lg shadow-lg shadow-primary/30" />
                 </motion.div>
-                
-                {/* Floating ring decoration */}
+
+                {/* Floating ring decoration - visible on all screens */}
                 <motion.div
-                  className="absolute -bottom-6 -right-6 w-24 h-24"
+                  className="absolute -bottom-2 right-0 sm:-bottom-4 sm:-right-2 lg:-bottom-6 lg:-right-6 w-10 h-10 sm:w-16 sm:h-16 lg:w-24 lg:h-24 z-20"
                   animate={{
                     y: [5, -5, 5],
                     rotate: [0, -15, 0],
@@ -417,36 +422,36 @@ export default function HomePage() {
                     delay: 0.5,
                   }}
                 >
-                  <div className="w-full h-full rounded-full border-4 border-primary/40 bg-primary/5 backdrop-blur-sm" />
+                  <div className="w-full h-full rounded-full border-2 sm:border-3 lg:border-4 border-primary/40 bg-primary/5 backdrop-blur-sm" />
                 </motion.div>
 
-                {/* Stats overlay cards */}
+                {/* Stats overlay cards - responsive positioning */}
                 <motion.div
                   initial={{ opacity: 0, x: 20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.6, delay: 0.8 }}
-                  className="absolute -right-16 top-1/4 bg-card/80 backdrop-blur-md border border-border/50 rounded-xl p-4 shadow-xl"
+                  className="absolute -right-2 sm:-right-6 lg:-right-20 top-[15%] sm:top-[20%] lg:top-1/4 bg-card/90 backdrop-blur-md border border-border/50 rounded-lg lg:rounded-xl p-2 sm:p-3 lg:p-4 shadow-xl z-10"
                 >
-                  <p className="text-2xl font-bold text-primary">{aboutContent.highlights[0]?.value || '5+'}</p>
-                  <p className="text-xs text-muted-foreground">{aboutContent.highlights[0]?.label || 'Years Exp'}</p>
+                  <p className="text-base sm:text-xl lg:text-2xl font-bold text-primary">{aboutContent.highlights[0]?.value || '5+'}</p>
+                  <p className="text-[9px] sm:text-xs text-muted-foreground whitespace-nowrap">{aboutContent.highlights[0]?.label || 'Years Exp'}</p>
                 </motion.div>
 
                 <motion.div
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.6, delay: 1 }}
-                  className="absolute -left-12 bottom-1/4 bg-card/80 backdrop-blur-md border border-border/50 rounded-xl p-4 shadow-xl"
+                  className="absolute -left-2 sm:-left-6 lg:-left-16 bottom-[20%] sm:bottom-[25%] lg:bottom-1/4 bg-card/90 backdrop-blur-md border border-border/50 rounded-lg lg:rounded-xl p-2 sm:p-3 lg:p-4 shadow-xl z-10"
                 >
-                  <p className="text-2xl font-bold text-primary">{aboutContent.highlights[1]?.value || '50+'}</p>
-                  <p className="text-xs text-muted-foreground">{aboutContent.highlights[1]?.label || 'Projects'}</p>
+                  <p className="text-base sm:text-xl lg:text-2xl font-bold text-primary">{aboutContent.highlights[1]?.value || '50+'}</p>
+                  <p className="text-[9px] sm:text-xs text-muted-foreground whitespace-nowrap">{aboutContent.highlights[1]?.label || 'Projects'}</p>
                 </motion.div>
               </div>
             </motion.div>
           </div>
 
-          {/* Scroll indicator */}
+          {/* Scroll indicator - hidden on mobile */}
           <motion.div
-            className="absolute bottom-8 left-1/2 -translate-x-1/2"
+            className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden lg:block"
             animate={{ y: [0, 10, 0] }}
             transition={{ duration: 2, repeat: Infinity }}
           >
@@ -485,17 +490,22 @@ export default function HomePage() {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
-            className="grid gap-8 md:grid-cols-2"
+            className="grid gap-8 md:grid-cols-2 lg:grid-cols-3"
           >
-            {getFeaturedProjects().slice(0, 2).map((project, index) => (
+            {getFeaturedProjects().slice(0, 3).map((project, index) => (
               <motion.div key={project.id} variants={staggerItem}>
                 <Link href={`/projects/${project.slug}`} className="block h-full">
                   <Card variant="elevated" hover="lift" className="h-full overflow-hidden group">
                     <CardContent className="p-0">
                       <div className="relative aspect-video overflow-hidden bg-gradient-to-br from-primary/20 via-accent/10 to-primary/5">
-                        <div className="absolute inset-0 flex items-center justify-center">
-                          <span className="text-4xl font-bold text-primary/20">{project.title.charAt(0)}</span>
-                        </div>
+                        <Image
+                          src={project.images[0].url}
+                          alt={project.title}
+                          fill
+                          priority
+                          quality={100}
+                          className="w-full h-full object-cover"
+                        />
                       </div>
                       <div className="p-4">
                         <Badge variant="secondary" className="mb-2">{project.category}</Badge>
@@ -562,7 +572,7 @@ export default function HomePage() {
             viewport={{ once: true }}
             className="grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
           >
-            {skills.slice(0, 8).map((skill, index) => {
+            {getFeaturedSkills().slice(0, 8).map((skill, index) => {
               const categoryGradient = SKILL_CATEGORY_COLORS[skill.category as keyof typeof SKILL_CATEGORY_COLORS] || SKILL_CATEGORY_COLORS.Other
               return (
                 <motion.div key={skill.id} variants={staggerItem}>
@@ -618,7 +628,7 @@ export default function HomePage() {
       </section>
 
       {/* Experience Section */}
-      <Section className="bg-muted/30 overflow-hidden">
+      <Section className="bg-muted/30 overflow-hidden" id="home-experience" animated={false}>
         <SectionHeading
           title="Work Experience"
           subtitle="My professional journey"
@@ -638,7 +648,6 @@ export default function HomePage() {
                 key={index}
                 exp={exp}
                 index={index}
-                testimonial={testimonials[index]}
               />
             ))}
           </div>
@@ -646,7 +655,7 @@ export default function HomePage() {
       </Section>
 
       {/* Testimonials Section */}
-      <section className="py-24">
+      {/* <section className="py-24">
         <div className="container-custom">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -668,27 +677,27 @@ export default function HomePage() {
             viewport={{ once: true }}
             className="grid gap-6 md:grid-cols-2 lg:grid-cols-3"
           >
-            {testimonials.slice(0, 3).map((testimonial, index) => (
-              <motion.div key={testimonial.id} variants={staggerItem}>
+            {aboutContent.experience.slice(0, 3).map((experience, index) => (
+              <motion.div key={experience.company} variants={staggerItem}>
                 <Card variant="elevated" className="h-full">
                   <CardContent className="p-4">
                     <Quote className="h-8 w-8 text-primary/20 mb-4" />
                     <p className="text-muted-foreground mb-6 line-clamp-4">
-                      &ldquo;{testimonial.content}&rdquo;
+                      &ldquo;{experience.companyInfo.content}&rdquo;
                     </p>
                     <div className="flex items-center gap-3">
                       <div className="h-12 w-12 rounded-full bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center">
                         <span className="text-lg font-bold text-primary">
-                          {testimonial.author.charAt(0)}
+                          A
                         </span>
                       </div>
                       <div>
-                        <p className="font-semibold">{testimonial.author}</p>
-                        <p className="text-sm text-muted-foreground">{testimonial.role}</p>
+                        <p className="font-semibold">Afzal Habib</p>
+                        <p className="text-sm text-muted-foreground">{experience.role}</p>
                       </div>
                     </div>
                     <div className="flex gap-1 mt-4">
-                      {[...Array(testimonial.rating)].map((_, i) => (
+                      {[...Array(5)].map((_, i) => (
                         <Star key={i} className="h-4 w-4 fill-yellow-400 text-yellow-400" />
                       ))}
                     </div>
@@ -698,7 +707,7 @@ export default function HomePage() {
             ))}
           </motion.div>
         </div>
-      </section>
+      </section> */}
 
       {/* CTA Section */}
       <section className="bg-gradient-to-br from-primary/10 via-background to-accent/10 py-24">
@@ -729,6 +738,68 @@ export default function HomePage() {
           </motion.div>
         </div>
       </section>
+
+      <Section>
+        <SectionHeading
+          title="Frequently Asked"
+          subtitle="Questions"
+          align="center"
+        />
+        <motion.div
+          initial={{ opacity: 0, x: -50 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className='mt-8'
+        >
+          {/* FAQ */}
+          <div className="space-y-4">
+            <div className="space-y-3 grid grid-cols-1 md:grid-cols-2 gap-4">
+              {[
+                {
+                  q: 'What services do you offer?',
+                  a: 'Full-stack web development, UI/UX design, and consulting.',
+                },
+                {
+                  q: 'What is your typical project timeline?',
+                  a: 'Depends on scope, but typically 4-8 weeks for most projects.',
+                },
+                {
+                  q: 'Do you work with international clients?',
+                  a: 'Yes! I work with clients globally and adapt to different timezones.',
+                },
+                {
+                  q: 'What technologies do you specialize in?',
+                  a: 'I specialize in React, Next.js, Node.js, MongoDB, and modern web technologies for scalable applications.',
+                },
+                {
+                  q: 'How do you ensure project quality?',
+                  a: 'Through comprehensive testing, code reviews, best practices, and regular client feedback throughout development.',
+                },
+                {
+                  q: 'Do you provide ongoing support after project completion?',
+                  a: 'Yes, I offer maintenance packages and support to ensure your application runs smoothly post-launch.',
+                },
+                {
+                  q: 'What is your development process?',
+                  a: 'I follow an agile approach: discovery, planning, development with milestones, testing, and deployment with full documentation.',
+                },
+                {
+                  q: 'Can you work with existing codebases?',
+                  a: 'Absolutely! I can refactor, optimize, or extend existing applications while maintaining code quality.',
+                },
+              ].map((faq, index) => (
+                <Card key={index} variant="outline" className="overflow-hidden">
+                  <CardContent className="p-2">
+                    <p className="font-medium text-sm">{faq.q}</p>
+                    <p className="mt-1 text-sm text-muted-foreground">{faq.a}</p>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </motion.div>
+      </Section>
     </>
   )
 }

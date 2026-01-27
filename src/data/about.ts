@@ -4,30 +4,26 @@ export const aboutContent = {
   // Hero section content
   intro: "Hi, I'm Afzal Habib",
   tagline: 'Full-Stack Developer & UI/UX Enthusiast',
-  
+
   // Summary
-  summary: `I'm a passionate Full-Stack Developer with over 2.5 years of experience building 
-  modern web applications. I specialize in React, Next.js, and Node.js, with a keen eye 
-  for creating intuitive user experiences and writing clean, maintainable code.`,
-  
+  summary: `Results-driven MERN Stack Developer with 3+ years of professional experience in full-stack web development. Expertise in React.js, Next.js, Node.js, Express.js, and database technologies including MongoDB, MySQL, and PostgreSQL. Hands-on experience building ERP/CRM systems, e-commerce applications, POS solutions, inventory management systems, real-time chat applications (Socket.IO, Supabase), and real estate websites.`,
+
   // Vision/Mission
   vision: `I believe in building software that makes a difference. My goal is to create 
   products that are not only functional but also delightful to use. I'm constantly learning 
   new technologies and best practices to deliver the best solutions for my clients.`,
-  
+
   // Approach
-  approach: `My approach combines technical expertise with design thinking. I start by 
-  understanding the problem deeply, then architect solutions that are scalable, maintainable, 
-  and user-centric. I value clean code, comprehensive testing, and continuous improvement.`,
-  
+  approach: `I follow a structured, engineering-driven approach to software development—starting with system design and data modeling, followed by clean architecture implementation and performance optimization. I emphasize best practices such as modular codebases, test coverage, version control, and continuous improvement to deliver secure and scalable applications.`,
+
   // Key highlights/stats
   highlights: [
-    { label: 'Years of Experience', value: '2.5+' },
+    { label: 'Years of Experience', value: '3+' },
     { label: 'Projects Completed', value: '15+' },
     { label: 'Happy Clients', value: '15+' },
-    { label: 'Technologies Mastered', value: '10+' },
+    { label: 'Technologies Mastered', value: '20+' },
   ],
-  
+
   // Values
   values: [
     {
@@ -51,23 +47,29 @@ export const aboutContent = {
       icon: 'MessageSquare',
     },
   ],
-  
+
   // Certifications
   certifications: [
     {
-      name: 'AWS Solutions Architect Associate',
-      issuer: 'Amazon Web Services',
-      date: '2024',
-      credentialUrl: 'https://aws.amazon.com/verification',
+      name: 'MERN STACK',
+      issuer: 'House of Professional',
+      date: 'Mar 2022',
+      location: 'Johar Town, Lahore',
     },
     {
-      name: 'Meta Frontend Developer Professional',
-      issuer: 'Meta (Facebook)',
-      date: '2023',
-      credentialUrl: 'https://coursera.org/verify',
+      name: 'Frontend Development',
+      issuer: 'Ideoversity Institute',
+      date: 'Sep 2022',
+      location: 'Arfa IT Tower, Lahore',
+    },
+    {
+      name: 'Backend Development',
+      issuer: 'UET Lahore',
+      date: 'Jan 2023',
+      location: 'Lahore, Pakistan',
     },
   ],
-  
+
   // Education
   education: [
     {
@@ -77,44 +79,86 @@ export const aboutContent = {
       location: 'New York, USA',
     },
   ],
-  
+
   // Experience/Timeline
   experience: [
     {
-      role: 'Senior Full-Stack Developer',
-      company: 'Tech Innovations Ltd.',
-      period: '2023 - Present',
-      description: 'Leading development of enterprise web applications using Next.js and Node.js.',
+      role: 'Senior Full Stack Developer',
+      company: 'Depllc (Digi Era Pro)',
+      period: 'Sep 2025 - Present',
+      description: 'Leading the development and implementation of a comprehensive ERP/CRM system for Depllc, utilizing Next.js, Tailwind CSS, MongoDB, and Supabase. Oversaw project architecture, authentication modules, department management, and real-time communication features.',
       highlights: [
-        'Led a team of 5 developers',
-        'Reduced page load time by 60%',
-        'Implemented CI/CD pipelines',
+        'Implemented and lead the development of a full-featured ERP/CRM system using Next.js and Tailwind CSS',
+        'Integrated real-time communication using Supabase with WebSockets and file sharing',
+        'Developed role-based permissions and department management modules',
+        'Managed project lifecycle from lead generation to execution and reporting',
+        'Managed project and task management modules with Kanban boards and Gantt charts',
+        'Implemented Onboarding & Project Validation modules for streamlined client onboarding',
+        'Implemented Execution & Task Management modules with task assignments and progress tracking',
+        'Developed Client Portal for clients to track project status and communicate with the team',
+        'Developed Reporting & Analytics modules with customizable reports and data visualization',
       ],
+      companyInfo: {
+        content: 'At Depllc, I mastered and lead advanced full-stack development techniques, including real-time communication with Supabase, multi-tier authentication systems, and comprehensive ERP/CRM architecture. I gained expertise in project lifecycle management from lead generation to execution.',
+        location: 'Ichra, Lahore, Pakistan',
+        company: 'Depllc',
+      },
     },
     {
-      role: 'Full-Stack Developer',
-      company: 'Digital Solutions Inc.',
-      period: '2021 - 2023',
-      description: 'Developed and maintained multiple client projects across various industries.',
+      role: 'Full Stack Developer',
+      company: 'Devgiant',
+      period: 'Apr 2024 - Sep 2025',
+      description: 'Developed and maintained full-stack web applications using MERN stack technologies. Focused on building scalable e-commerce platforms, inventory management systems, and POS solutions with secure authentication and payment integrations.',
       highlights: [
-        'Built 20+ production applications',
-        'Mentored junior developers',
-        'Introduced TypeScript to the team',
+        'Built multiple e-commerce websites with user authentication and payment processing',
+        'Designed inventory management systems with real-time stock tracking and reporting',
+        'Implemented POS systems with product management, sales processing, and invoice generation',
+        'Built cross-platform mobile apps using React Native for e-commerce and inventory management',
+        'Implemented modern UI/UX designs with focus on accessibility and performance',
+        'Optimized database queries and API endpoints for improved performance',
       ],
+      companyInfo: {
+        content: 'At Devgiant, I honed my skills in MERN stack development, building scalable e-commerce platforms and inventory systems. I learned to optimize database queries, implement secure payment integrations, and manage full-stack application deployments.',
+        location: 'Gulberg III, Lahore, Pakistan',
+        company: 'Devgiant',
+      },
     },
     {
       role: 'Frontend Developer',
-      company: 'StartUp Hub',
-      period: '2019 - 2021',
-      description: 'Created responsive web applications and contributed to design systems.',
+      company: 'Heapware',
+      period: 'Sep 2023 - Mar 2024',
+      description: 'Specialized in frontend development using React.js, HTML, CSS, and JavaScript. Created responsive and interactive user interfaces for various client projects, including real estate websites and mobile applications.',
       highlights: [
-        'Built component library used by 3 teams',
-        'Improved accessibility scores by 40%',
-        'Led frontend architecture decisions',
+        'Developed responsive real estate websites with advanced filtering and image galleries',
+        'Built Multiple Template-based websites for diverse industries using Bootstrap and React.js',
+        'Implemented modern UI/UX designs with focus on accessibility and performance',
+        'Collaborated with design teams to translate wireframes into functional components',
       ],
+      companyInfo: {
+        content: 'At Heapware, I specialized in frontend development with React.js and React Native, creating responsive web and mobile applications. I learned UI/UX design principles, accessibility standards, and cross-platform mobile development.',
+        location: 'Model Town, Lahore, Pakistan',
+        company: 'Heapware',
+      },
+    },
+    {
+      role: 'Intern',
+      company: 'Ideoversity',
+      period: 'Jun 2023 - Aug 2023',
+      description: 'Completed an intensive internship program focusing on full-stack development fundamentals. Gained hands-on experience with PHP, MySQL, and modern JavaScript frameworks while contributing to small-scale projects.',
+      highlights: [
+        'Learned how to professionally write clean and maintainable code',
+        'Assisted in building many frontend projects using JavaScript and Bootstrap',
+        'Developed responsive frontend components using HTML, CSS, and JavaScript',
+        'Participated in code reviews and learned best practices for version control with Git',
+      ],
+      companyInfo: {
+        content: 'At Ideoversity, I  gained experience with fundamental of  JavaScript, Bootstrap and mastered HTML, CSS, and developed skills in version control, code reviews, and collaborative programming practices.',
+        location: 'Faisal Town, Lahore, Pakistan',
+        company: 'Ideoversity',
+      },
     },
   ],
-  
+
   // Personal interests (optional)
   interests: [
     'Open Source Contributing',
@@ -137,13 +181,13 @@ export const contactInfo = {
 
 // Site metadata
 export const siteConfig = {
-  name: 'Afzal',
+  name: 'Afzal Habib',
   title: 'Afzal | Full-Stack Developer',
   description: 'Professional portfolio of Afzal, a Full-Stack Developer specializing in React, Next.js, and Node.js. Building modern web applications with clean code and great user experiences.',
-  url: 'https://afzal.dev',
-  ogImage: 'https://afzal.dev/og-image.jpg',
-  author: 'Afzal',
+  url: 'https://afzalhabib.vercel.app/',
+  ogImage: 'https://afzalhabib.vercel.app/og-image.jpg',
+  author: 'Afzal Habib',
   phone: '+92 3231103430',
   email: 'afzalhaabib786@gmail.com',
-  keywords: ['Full-Stack Developer', 'React Developer', 'Next.js', 'Node.js', 'Web Developer', 'Portfolio'],
+  keywords: ['Full-Stack Developer', 'MERN Stack Developer','React Developer', 'Next.js', 'Node.js', 'Web Developer', 'Portfolio'],
 }

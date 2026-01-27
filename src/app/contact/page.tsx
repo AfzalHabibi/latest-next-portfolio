@@ -1,7 +1,7 @@
 'use client'
 
-import { useState } from 'react'
-import { motion } from 'framer-motion'
+import { useState, useEffect } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
 import * as LucideIcons from 'lucide-react'
 import { PageHero, SocialLinks } from '@/components/layout'
 import { Section, SectionHeading, Card, CardContent, Button } from '@/components/common'
@@ -29,6 +29,17 @@ export default function ContactPage() {
     message: '',
   })
   const [status, setStatus] = useState<FormStatus>({ type: 'idle' })
+  const [showSuccessPopup, setShowSuccessPopup] = useState(false)
+
+  useEffect(() => {
+    if (showSuccessPopup) {
+      const timer = setTimeout(() => {
+        setShowSuccessPopup(false)
+      }, 5000) // Auto-close after 5 seconds
+
+      return () => clearTimeout(timer)
+    }
+  }, [showSuccessPopup])
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target
@@ -59,6 +70,7 @@ export default function ContactPage() {
           message: 'Thank you! Your message has been sent successfully.',
         })
         setFormData({ name: '', email: '', subject: '', message: '' })
+        setShowSuccessPopup(true)
       } else {
         throw new Error(data.message || 'Something went wrong')
       }
@@ -156,13 +168,13 @@ export default function ContactPage() {
             transition={{ duration: 0.6 }}
           >
             <Card variant="elevated" className="h-full">
-              <CardContent className="p-4 md:p-4">
+              <CardContent className="p-0 md:p-4">
                 <h2 className="text-2xl font-bold mb-6">Send a Message</h2>
 
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div className="space-y-2">
-                      <label htmlFor="name" className="text-sm font-medium">
+                      <label htmlFor="name" className="text-sm font-medium mb-2">
                         Name <span className="text-destructive">*</span>
                       </label>
                       <input
@@ -177,7 +189,7 @@ export default function ContactPage() {
                       />
                     </div>
                     <div className="space-y-2">
-                      <label htmlFor="email" className="text-sm font-medium">
+                      <label htmlFor="email" className="text-sm font-medium mb-2">
                         Email <span className="text-destructive">*</span>
                       </label>
                       <input
@@ -194,7 +206,7 @@ export default function ContactPage() {
                   </div>
 
                   <div className="space-y-2">
-                    <label htmlFor="subject" className="text-sm font-medium">
+                    <label htmlFor="subject" className="text-sm font-medium mb-2">
                       Subject <span className="text-destructive">*</span>
                     </label>
                     <input
@@ -210,7 +222,7 @@ export default function ContactPage() {
                   </div>
 
                   <div className="space-y-2">
-                    <label htmlFor="message" className="text-sm font-medium">
+                    <label htmlFor="message" className="text-sm font-medium mb-2">
                       Message <span className="text-destructive">*</span>
                     </label>
                     <textarea
@@ -345,7 +357,7 @@ export default function ContactPage() {
                     </p>
                   </div>
                   <Button asChild variant="default" size="lg" className="w-full sm:w-auto">
-                    <a href="/cv/resume.pdf" download="Afzal-Resume.pdf">
+                    <a href="/cv/Resume_Afzal_Habib.pdf" download="Afzal-Resume_Afzal_Habib.pdf">
                       <LucideIcons.Download className="mr-2 h-5 w-5" />
                       Download CV
                     </a>
@@ -361,7 +373,7 @@ export default function ContactPage() {
       <Section>
         <SectionHeading
           title="Frequently Asked"
-          subtitle="Professional credentials"
+          subtitle="Questions"
           align="center"
         />
         <motion.div
@@ -373,7 +385,7 @@ export default function ContactPage() {
         >
           {/* FAQ */}
           <div className="space-y-4">
-            <div className="space-y-3">
+            <div className="space-y-3 grid grid-cols-1 md:grid-cols-2 gap-4">
               {[
                 {
                   q: 'What services do you offer?',
@@ -381,15 +393,35 @@ export default function ContactPage() {
                 },
                 {
                   q: 'What is your typical project timeline?',
-                  a: 'Depends on scope, but typically 2-8 weeks for most projects.',
+                  a: 'Depends on scope, but typically 4-8 weeks for most projects.',
                 },
                 {
                   q: 'Do you work with international clients?',
                   a: 'Yes! I work with clients globally and adapt to different timezones.',
                 },
+                {
+                  q: 'What technologies do you specialize in?',
+                  a: 'I specialize in React, Next.js, Node.js, MongoDB, and modern web technologies for scalable applications.',
+                },
+                {
+                  q: 'How do you ensure project quality?',
+                  a: 'Through comprehensive testing, code reviews, best practices, and regular client feedback throughout development.',
+                },
+                {
+                  q: 'Do you provide ongoing support after project completion?',
+                  a: 'Yes, I offer maintenance packages and support to ensure your application runs smoothly post-launch.',
+                },
+                {
+                  q: 'What is your development process?',
+                  a: 'I follow an agile approach: discovery, planning, development with milestones, testing, and deployment with full documentation.',
+                },
+                {
+                  q: 'Can you work with existing codebases?',
+                  a: 'Absolutely! I can refactor, optimize, or extend existing applications while maintaining code quality.',
+                },
               ].map((faq, index) => (
                 <Card key={index} variant="outline" className="overflow-hidden">
-                  <CardContent className="p-4">
+                  <CardContent className="p-2">
                     <p className="font-medium text-sm">{faq.q}</p>
                     <p className="mt-1 text-sm text-muted-foreground">{faq.a}</p>
                   </CardContent>
@@ -407,6 +439,79 @@ export default function ContactPage() {
                
         </div>
       </Section>
+
+      {/* Success Popup */}
+      <AnimatePresence>
+        {showSuccessPopup && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm"
+            onClick={() => setShowSuccessPopup(false)}
+          >
+            <motion.div
+              initial={{ scale: 0.8, opacity: 0, y: 20 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              exit={{ scale: 0.8, opacity: 0, y: 20 }}
+              transition={{
+                type: "spring",
+                damping: 25,
+                stiffness: 300,
+                duration: 0.3
+              }}
+              className="relative max-w-md w-full mx-4"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <Card variant="elevated" className="overflow-hidden shadow-2xl">
+                <CardContent className="p-8 text-center">
+                  <motion.div
+                    initial={{ scale: 0 }}
+                    animate={{ scale: 1 }}
+                    transition={{ delay: 0.2, type: "spring", stiffness: 200 }}
+                    className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-green-100 dark:bg-green-900/30"
+                  >
+                    <LucideIcons.CheckCircle2 className="h-10 w-10 text-green-600 dark:text-green-400" />
+                  </motion.div>
+                  
+                  <motion.h3
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.3 }}
+                    className="mb-2 text-2xl font-bold text-foreground"
+                  >
+                    Message Sent!
+                  </motion.h3>
+                  
+                  <motion.p
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.4 }}
+                    className="mb-6 text-muted-foreground"
+                  >
+                    Thank you for reaching out! I'll get back to you within 24 hours.
+                  </motion.p>
+                  
+                  <motion.div
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.5 }}
+                  >
+                    <Button
+                      onClick={() => setShowSuccessPopup(false)}
+                      className="w-full"
+                      size="lg"
+                    >
+                      <LucideIcons.X className="mr-2 h-5 w-5" />
+                      Close
+                    </Button>
+                  </motion.div>
+                </CardContent>
+              </Card>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   )
 }
